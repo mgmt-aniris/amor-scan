@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>amor — Reconocimiento de Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #FAF8F6;
+      --bg-card: #FFFFFF;
+      --bg-sand: #F2ECE6;
+      --burgundy: #4A0D18;
+      --burgundy-dark: #2F060D;
+      --gold: #C5A572;
+      --gold-soft: #E8DCC8;
+      --ink: #1A1A1A;
+      --ink-muted: #66605B;
+      --border: #E5DDD5;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-ivory);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--bg-ivory);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: var(--bg-sand);
+      border: 1px solid var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(26, 26, 26, 0.03);
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      height: 48px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--bg-ivory);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .preview-wrap {
+      display: none;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .preview-wrap.visible {
+      display: block;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+      font-size: 14px;
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+
+    .loader.visible {
+      display: block;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--gold-soft);
+      border-top-color: var(--burgundy);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .analysis-banner {
+      background: var(--bg-sand);
+      border: 1px solid var(--gold-soft);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .match-card {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .match-card.top {
+      border: 1.5px solid var(--burgundy);
+    }
+
+    .match-img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      background: #F6F4F2;
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .match-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: #F7E8EC;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .match-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .match-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .match-reason {
+      font-size: 12px;
+      color: #4A433D;
+      margin-bottom: 8px;
+    }
+
+    .match-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .error-box {
+      display: none;
+      background: #FDF0F2;
+      border: 1px solid #E8B4BE;
+      color: #8A1C2E;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="brand-logo">amor</span>
+      <span class="pill">Visual Lens</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1 class="title">Identificar joya del catálogo</h1>
+      <p class="subtitle">Haz una foto cercana de la pieza o selecciónala desde tu carrete para localizar su referencia en amor.de.</p>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.getElementById('camInput').click()">
+          Cámara
+        </button>
+        <button class="btn btn-outline" onclick="document.getElementById('galInput').click()">
+          Carrete
+        </button>
+      </div>
+
+      <input type="file" id="camInput" accept="image/*" capture="environment" hidden onchange="handleFile(event)" />
+      <input type="file" id="galInput" accept="image/*" hidden onchange="handleFile(event)" />
+
+      <div class="preview-wrap" id="previewWrap">
+        <img id="previewImg" class="preview-img" alt="Vista previa" />
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+    </section>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      Analizando pieza y comparando con el catálogo de Amor...
+    </div>
+
+    <section id="resultsSection" style="display: none;">
+      <div class="analysis-banner" id="analysisBanner"></div>
+      <div id="matchesList"></div>
+    </section>
+  </main>
+
+  <script>
+    async function handleFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const errorBox = document.getElementById("errorBox");
+      const resultsSection = document.getElementById("resultsSection");
+      const loader = document.getElementById("loader");
+      const previewWrap = document.getElementById("previewWrap");
+      const previewImg = document.getElementById("previewImg");
+
+      errorBox.classList.remove("visible");
+      resultsSection.style.display = "none";
+
+      try {
+        const { base64, dataUrl } = await compressImage(file, 1024, 0.85);
+        previewImg.src = dataUrl;
+        previewWrap.classList.add("visible");
+        loader.classList.add("visible");
+
+        const res = await fetch("/api/scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageBase64: base64, mimeType: "image/jpeg" })
+        });
+
+        const data = await res.json();
+        loader.classList.remove("visible");
+
+        if (!res.ok) {
+          throw new Error(data.error || "No se pudo completar el análisis.");
+        }
+
+        renderResults(data);
+      } catch (err) {
+        loader.classList.remove("visible");
+        errorBox.textContent = err.message;
+        errorBox.classList.add("visible");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    function compressImage(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const base64 = dataUrl.split(",")[1];
+            resolve({ base64, dataUrl });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderResults(data) {
+      const resultsSection = document.getElementById("resultsSection");
+      const analysisBanner = document.getElementById("analysisBanner");
+      const matchesList = document.getElementById("matchesList");
+
+      analysisBanner.innerHTML = `<strong>Pieza detectada:</strong> ${data.analysis}`;
+      matchesList.innerHTML = "";
+
+      if (!data.matches || !data.matches.length) {
+        matchesList.innerHTML = `<div class="card">No se encontraron coincidencias claras en el catálogo actual.</div>`;
+      } else {
+        data.matches.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = `match-card ${index === 0 ? "top" : ""}`;
+          card.innerHTML = `
+            <img src="${item.image}" alt="${item.title}" class="match-img" />
+            <div>
+              <span class="match-badge">${item.confidence}% coincidencia</span>
+              <div class="match-title">${item.title}</div>
+              <div class="match-meta"><strong>${item.price}</strong> · Ref: ${item.sku}</div>
+              <div class="match-reason">${item.reason}</div>
+              <a href="${item.url}" target="_blank" rel="noopener" class="match-link">Ver ficha en amor.de →</a>
+            </div>
+          `;
+          matchesList.appendChild(card);
+        });
+      }
+
+      resultsSection.style.display = "block";
+    }
+  </script>
+</body>
+</html>
